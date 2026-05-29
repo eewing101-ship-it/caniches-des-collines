@@ -300,7 +300,8 @@ span.punct { color: #D14A1F; }
 
 /* ── Programme hero ───────────────────────────────────── */
 .programme {
-  padding: 56px 32px 72px;
+  font-size: clamp(16px, 1.11vw, 30px);
+  padding: 3.5em 2em 4.5em;
   text-align: center;
   border-bottom: 1px solid var(--rule-soft);
   background:
@@ -315,9 +316,9 @@ span.punct { color: #D14A1F; }
   margin-bottom: 28px;
 }
 .programme .frame {
-  max-width: 880px; margin: 0 auto;
+  max-width: 55em; margin: 0 auto;
   border: 1px solid var(--rule-soft);
-  padding: 56px 36px 56px;
+  padding: 3.5em 2.25em;
   background: var(--cream-2);
   position: relative;
 }
@@ -329,7 +330,7 @@ span.punct { color: #D14A1F; }
 }
 .programme h1 {
   font-weight: 800;
-  font-size: clamp(48px, 7vw, 96px);
+  font-size: 6em;
   line-height: 1.02; letter-spacing: -0.025em;
   color: var(--ink);
   text-transform: uppercase;
@@ -349,14 +350,14 @@ span.punct { color: #D14A1F; }
   max-width: 56ch; margin: 0 auto;
 }
 .programme .stamps {
-  margin-top: 36px;
-  display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;
+  margin-top: 2.25em;
+  display: flex; justify-content: center; gap: 0.625em; flex-wrap: wrap;
 }
 .programme .stamp {
-  display: inline-flex; align-items: center; gap: 8px;
-  font-weight: 700; font-size: 10px;
+  display: inline-flex; align-items: center; gap: 0.5em;
+  font-weight: 700; font-size: 0.625em;
   text-transform: uppercase; letter-spacing: 0.2em;
-  padding: 8px 14px;
+  padding: 0.8em 1.4em;
   border: 1px solid var(--ink);
   color: var(--ink);
   background: var(--cream);
