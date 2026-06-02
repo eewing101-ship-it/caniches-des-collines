@@ -10,43 +10,43 @@ const terms = [
   {
     number: "01",
     title: "Garantie génétique de 2 ans",
-    text: "Chaque chiot est couvert contre les maladies héréditaires graves pendant 14 mois à compter de sa date de naissance. Si une condition couverte est diagnostiquée par un vétérinaire, on offre un remplacement. Tous les détails sont précisés dans le contrat d'achat.",
+    text: "Chaque chiot est couvert contre les maladies héréditaires graves pendant 14 mois à partir de sa naissance. Si un vétérinaire diagnostique une maladie couverte, on offre un remplacement. Tous les détails sont écrits noir sur blanc dans le contrat d'achat.",
     tag: "Santé",
   },
   {
     number: "02",
     title: "Examen vétérinaire dans les 15 jours",
-    text: "On vous demande de faire examiner votre chiot par un vétérinaire dans les 15 premiers jours suivant son arrivée chez vous. Ça vous donne la tranquillité d'esprit et ça nous donne la chance de repérer quoi que ce soit tôt.",
+    text: "On vous demande de faire voir votre chiot par un vétérinaire dans les 15 premiers jours suivant son arrivée à la maison. Ça vous rassure et ça nous donne la chance de prendre les devants si jamais quelque chose se pointe.",
     tag: "Délai",
   },
   {
     number: "03",
     title: "Stérilisation après six mois",
-    text: "On vous demande d'attendre que votre chiot ait au moins six mois avant toute intervention de stérilisation, et on vous encourage à en discuter avec votre vétérinaire pour trouver le bon moment pour votre chien.",
+    text: "On vous demande d'attendre que votre chiot ait au moins six mois avant de le faire stériliser, et on vous invite à en jaser avec votre vétérinaire pour trouver le bon moment, propre à votre chien.",
     tag: "Santé",
   },
   {
     number: "04",
     title: "Dépôt de 500 $",
-    text: "Un dépôt de 500 $ CAD confirme votre place après notre échange. Il est appliqué au prix total du chiot à la prise en charge.",
+    text: "Un dépôt de 500 $ CAD réserve votre place une fois qu'on s'est parlé. Il est déduit au complet du prix du chiot quand vous venez le chercher.",
     tag: "Financier",
   },
   {
     number: "05",
-    title: "Le chiot revient toujours à la maison",
-    text: "Si pour une raison ou une autre vous ne pouvez plus garder votre chiot, parlez-nous en et on le reprendra toujours.",
+    title: "Le chiot nous revient toujours",
+    text: "Si un jour, pour une raison ou pour une autre, vous ne pouvez plus garder votre chiot, parlez-nous-en : on le reprendra, toujours.",
     tag: "Important",
   },
   {
     number: "06",
     title: "Qualité compagnon",
-    text: "Nos chiots sont placés comme compagnons uniquement et ne sont pas destinés à la reproduction. La taille adulte et la couleur du pelage varient d'un chien à l'autre.",
+    text: "Nos chiots sont placés comme animaux de compagnie seulement : ils ne sont pas destinés à la reproduction. La taille adulte et la couleur du poil varient d'un chien à l'autre.",
     tag: "Usage",
   },
   {
     number: "07",
     title: "Un vaccin à la fois",
-    text: "On recommande de se limiter à un vaccin par visite vétérinaire pour réduire le stress immunitaire et faciliter l'identification de toute réaction qui pourrait survenir.",
+    text: "On recommande de s'en tenir à un vaccin par visite chez le vétérinaire : ça ménage le système immunitaire et ça aide à repérer une réaction, si jamais il y en a une.",
     tag: "Santé",
   },
 ];
@@ -64,8 +64,8 @@ export default function GarantiePage() {
         <PageHead
           kicker="Nos engagements"
           title={<>Ce qui vient avec <span className="em">chaque chiot</span><span className="punct">.</span></>}
-          sub="Notre engagement, en noir sur blanc"
-          lede="On élève nos chiots avec beaucoup de soin et on veut que ça continue bien après leur départ."
+          sub="Le moment où on prend nos engagements par écrit"
+          lede="On élève nos chiots avec énormément de soin, et on tient à ce que ça se poursuive bien après qu'ils nous ont quittés."
         />
         <NumberedEntries items={terms} />
       </section>
@@ -74,7 +74,7 @@ export default function GarantiePage() {
         id="contact"
         head="Garantie"
         headline={t.ctaHeadline}
-        lede="Une question sur le contrat ou la garantie ? On y répond."
+        lede="Une question sur le contrat ou la garantie ? Ça nous fera plaisir d'y répondre."
         primary={{ label: t.apply, href: "/contact" }}
       />
     </SiteShell>

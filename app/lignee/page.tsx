@@ -100,7 +100,7 @@ export default function LigneePage() {
         id="contact"
         head="Lignée"
         headline={t.ctaHeadline}
-        lede="Une question sur la lignée ou les lignes qu'on utilise ? On y répond."
+        lede="Une question sur la lignée ou sur les sangs qu'on marie ? Ça nous fera plaisir d'y répondre."
         primary={{ label: t.apply, href: "/contact" }}
       />
     </SiteShell>

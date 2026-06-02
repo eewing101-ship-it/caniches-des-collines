@@ -45,7 +45,7 @@ export default function NosChiensPage() {
         <PageHead
           kicker="Nos chiens"
           title={<>Voici <span className="em">nos filles</span><span className="punct">.</span></>}
-          sub="Choisis pour leur santé, leur caractère et leur apparence"
+          sub="Choisies pour leur santé, leur tempérament et leur beauté"
         />
         <div className="dogs-grid">
           {dogs.map((dog, i) => (
@@ -89,7 +89,7 @@ export default function NosChiensPage() {
         id="contact"
         head="Nos chiens"
         headline={t.ctaHeadline}
-        lede="Une question sur nos filles ou leur lignée ? On y répond."
+        lede="Une question sur nos filles ou leur lignée ? Ça nous fera plaisir d'y répondre."
         primary={{ label: t.apply, href: "/contact" }}
       />
     </SiteShell>

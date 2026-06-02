@@ -226,11 +226,11 @@ export const langText = {
     apply: "Jasons.",
     english: "English",
     waitlist: "Contact",
-    nextLitter: "Portée septembre 2027",
+    nextLitter: "Portée de septembre 2027",
     breed: "Caniche toy",
     ctaHead: "Une question ?",
     ctaHeadline: (<>Écrivez-nous<span className="punct">.</span></>) as React.ReactNode,
-    ctaLede: "On répond à tous les messages, en quelques jours.",
+    ctaLede: "On répond à chaque message, habituellement en quelques jours.",
   },
   en: {
     home: { trail: "home /", here: "" },

@@ -36,7 +36,7 @@ export default function LesGasPage() {
           kicker="Nos chiens"
           title={<>Voici <span className="em">les gars</span><span className="punct">.</span></>}
           sub="Hors site, choisis avec soin parmi des lignées externes"
-          lede="On n'a pas d'étalons à la maison. On s'associe avec des éleveurs de confiance et on choisit les mâles en fonction de la santé, du caractère et de la complémentarité avec nos filles."
+          lede="On ne garde pas d'étalons à la maison. On travaille avec des éleveurs en qui on a confiance et on choisit chaque mâle selon sa santé, son tempérament et la façon dont il complète nos filles."
         />
         <div className="dogs-grid">
           {studs.map((dog, i) => (
@@ -80,7 +80,7 @@ export default function LesGasPage() {
         id="contact"
         head="Les gas"
         headline={t.ctaHeadline}
-        lede="Une question sur les étalons qu'on utilise ? On y répond."
+        lede="Une question sur les étalons avec qui on travaille ? Ça nous fera plaisir d'y répondre."
         primary={{ label: t.apply, href: "/contact" }}
       />
     </SiteShell>

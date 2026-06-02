@@ -64,7 +64,7 @@ function ContactForm() {
           required
           name="fi-text-reason"
           rows={5}
-          placeholder="Votre question ou ce que vous voulez nous partager."
+          placeholder="Votre question, ou ce que vous avez envie de nous dire."
         />
       </div>
 
@@ -77,7 +77,7 @@ function ContactForm() {
 
         <label>Logement</label>
         <select name="fi-select-housing" defaultValue="">
-          <option value="">Choisir si pertinent</option>
+          <option value="">À choisir, si ça s&apos;applique</option>
           <option value="maison">Maison avec cour</option>
           <option value="maison-sans-cour">Maison sans cour</option>
           <option value="condo">Condo ou appartement</option>
@@ -89,19 +89,19 @@ function ContactForm() {
 
         <label>Rythme de vie</label>
         <select name="fi-select-lifestyle" defaultValue="">
-          <option value="">Choisir si pertinent</option>
+          <option value="">À choisir, si ça s&apos;applique</option>
           <option value="tranquille">Tranquille</option>
           <option value="modere">Modéré</option>
           <option value="actif">Actif</option>
           <option value="tres-actif">Très actif</option>
         </select>
 
-        <label>Quand</label>
+        <label>Pour quand&nbsp;?</label>
         <select name="fi-select-timing" defaultValue="">
-          <option value="">Choisir si pertinent</option>
-          <option value="septembre-2027">Portée septembre 2027</option>
-          <option value="flexible">Flexible</option>
-          <option value="plus-tard">Plus tard dans l&apos;année</option>
+          <option value="">À choisir, si ça s&apos;applique</option>
+          <option value="septembre-2027">La portée de septembre 2027</option>
+          <option value="flexible">Je suis flexible</option>
+          <option value="plus-tard">Plus tard cette année</option>
         </select>
       </div>
 

@@ -71,7 +71,7 @@ export default function PorteesPage() {
         <PageHead
           kicker="Portées"
           title={<>Nos <span className="em">portées</span><span className="punct">.</span></>}
-          sub="Une à venir, deux passées"
+          sub="Une à venir, deux déjà derrière nous"
           lede="Chaque entrée indique les parents, le nombre de chiots et où ils sont aujourd'hui."
         />
         <div className="litters-grid">
@@ -120,7 +120,7 @@ export default function PorteesPage() {
         id="contact"
         head="Portées"
         headline={t.ctaHeadline}
-        lede="Intéressé par une portée à venir ? Dites-nous ce que vous cherchez."
+        lede="Une portée à venir vous intéresse ? Dites-nous ce que vous recherchez."
         primary={{ label: t.apply, href: "/contact" }}
       />
     </SiteShell>

@@ -10,7 +10,7 @@ const pillars = [
   {
     number: "01",
     title: "La santé avant tout",
-    text: "Avant qu'une portée soit planifiée, ma chienne et l'étalon choisi pour elle passent un dépistage de santé complet aux normes du CCC : OFA, CAER, bilan cardiaque et panel ADN complet. Je ne coupe pas les coins ronds là-dessus parce que la santé de chaque chiot commence bien avant sa naissance.",
+    text: "Avant même de planifier une portée, ma chienne et l'étalon choisi pour elle passent un dépistage de santé complet aux normes du CCC : OFA, CAER, bilan cardiaque et panel ADN complet. Je ne coupe pas les coins ronds là-dessus, parce que la santé de chaque chiot commence bien avant sa naissance.",
   },
   {
     number: "02",
@@ -20,12 +20,12 @@ const pillars = [
   {
     number: "03",
     title: "Élevés dans la maison",
-    text: "Nos chiots grandissent dans notre maison plutôt que dans un chenil à part, ce qui veut dire qu'ils sont exposés aux bruits, aux routines et aux gens dès le tout début. Quand ils partent à huit semaines, ils sont déjà bien en chemin pour s'intégrer à la vôtre.",
+    text: "Nos chiots grandissent dans la maison avec nous, et non à l'écart dans un chenil. Ils sont donc habitués aux bruits, aux routines et au va-et-vient des gens dès leurs premiers jours. Quand ils partent à huit semaines, ils ont déjà tout ce qu'il faut pour s'intégrer à la vôtre.",
   },
   {
     number: "04",
     title: "Des familles choisies avec soin",
-    text: "Quand vous faites le saut de l'adoption, on prend le temps d'avoir une conversation et de déterminer lequel de nos chiots vous convient le mieux. Chaque chiot a sa propre personnalité, et on veut s'assurer que c'est un match parfait !",
+    text: "Quand vous décidez de vous lancer dans l'adoption, on prend le temps de jaser ensemble pour déterminer lequel de nos chiots vous conviendrait le mieux. Chaque chiot a sa propre personnalité, et on tient à ce que ce soit le jumelage parfait !",
   },
 ];
 
@@ -51,7 +51,7 @@ export default function AProposPage() {
         id="contact"
         head="Notre approche"
         headline={t.ctaHeadline}
-        lede="Une question sur la santé, le caractère ou la sélection des familles ? On y répond."
+        lede="Une question sur la santé, le caractère ou la sélection des familles ? Ça nous fera plaisir d'y répondre."
         primary={{ label: t.apply, href: "/contact" }}
       />
     </SiteShell>
