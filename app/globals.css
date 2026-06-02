@@ -1522,6 +1522,9 @@ footer.site-footer .tag {
   .crumbs .crumb-lang { display: none; }
   .programme { padding: 48px 18px 64px; }
   .programme .frame { padding: 36px 22px; }
+  /* Desktop hero is 6em (~96px); scale it to the viewport so the long
+     uppercase words fit a phone without forcing horizontal overflow. */
+  .programme h1 { font-size: clamp(32px, 11vw, 60px); overflow-wrap: break-word; }
   .card { grid-template-columns: 1fr; }
   .card .picture { aspect-ratio: 4/3; border-right: none; border-bottom: 1px solid var(--ink); }
   .ticket { padding: 32px 36px; }
