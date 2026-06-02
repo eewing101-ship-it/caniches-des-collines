@@ -12,10 +12,10 @@ const categories = [
     label: "Alimentation",
     count: 4,
     items: [
-      { name: "Croquettes pour chiot de petite race", desc: "Une croquette de taille adaptée aux petites mâchoires. Vérifiez que c'est formulé pour chiots.", href: "https://www.amazon.ca", stage: "puppy" as Stage },
-      { name: "Gamelle antidérapante double", desc: "La base solide évite les renversements. Une pour l'eau, une pour la bouffe.", href: "https://www.amazon.ca", stage: "lifetime" as Stage },
-      { name: "Tapis de repas en silicone", desc: "Protège le plancher et se nettoie en secondes. Vaut vraiment son prix.", href: "https://www.amazon.ca", stage: "lifetime" as Stage },
-      { name: "Distributeur d'eau avec filtre", desc: "Encourage une bonne hydratation toute la journée, surtout utile l'été.", href: "https://www.amazon.ca", stage: "lifetime" as Stage },
+      { name: "Croquettes pour chiot de petite race", desc: "Une croquette à la taille des petites mâchoires. Assurez-vous que c'est formulé pour chiots, et non « toutes les étapes de vie ».", href: "https://www.amazon.ca", stage: "puppy" as Stage },
+      { name: "Gamelle antidérapante double", desc: "Une base stable, donc moins de dégâts. Une pour l'eau, une pour la nourriture.", href: "https://www.amazon.ca", stage: "lifetime" as Stage },
+      { name: "Tapis de repas en silicone", desc: "Protège le plancher et s'essuie en deux secondes. Ça vaut chaque sou.", href: "https://www.amazon.ca", stage: "lifetime" as Stage },
+      { name: "Fontaine d'eau filtrée", desc: "Encourage le chien à boire régulièrement toute la journée, surtout par temps chaud.", href: "https://www.amazon.ca", stage: "lifetime" as Stage },
     ],
   },
   {
@@ -23,11 +23,11 @@ const categories = [
     label: "Toilettage",
     count: 5,
     items: [
-      { name: "Brosse à poils doux (slicker)", desc: "Indispensable pour démêler la toison bouclée du caniche sans la casser.", href: "https://www.amazon.ca", stage: "lifetime" as Stage },
-      { name: "Peigne à dents larges et fines", desc: "Complète la brosse pour détecter les noeuds cachés près de la peau.", href: "https://www.amazon.ca", stage: "lifetime" as Stage },
-      { name: "Cisailles à bouts ronds", desc: "Pour rafraîchir le tour des yeux et des pattes entre les séances chez le toiletteur.", href: "https://www.amazon.ca", stage: "lifetime" as Stage },
-      { name: "Shampoing pour chien doux et sans parfum", desc: "Formule douce adaptée à la peau sensible. Rincer abondamment.", href: "https://www.amazon.ca", stage: "lifetime" as Stage },
-      { name: "Coupe-griffes pour petit chien", desc: "Les griffes poussent vite. Prenez l'habitude tôt pour que ce soit sans stress.", href: "https://www.amazon.ca", stage: "lifetime" as Stage },
+      { name: "Brosse à poils doux (slicker)", desc: "Indispensable pour démêler le poil bouclé du caniche sans le casser.", href: "https://www.amazon.ca", stage: "lifetime" as Stage },
+      { name: "Peigne à dents larges et fines", desc: "Va de pair avec la brosse pour aller chercher les noeuds bien tassés près de la peau.", href: "https://www.amazon.ca", stage: "lifetime" as Stage },
+      { name: "Ciseaux à bouts ronds", desc: "Pour faire un petit coup de ciseaux autour des yeux et des pattes entre les rendez-vous de toilettage.", href: "https://www.amazon.ca", stage: "lifetime" as Stage },
+      { name: "Shampoing doux et sans parfum pour chien", desc: "Une formule douce qui convient aux peaux sensibles. Rincez bien comme il faut.", href: "https://www.amazon.ca", stage: "lifetime" as Stage },
+      { name: "Coupe-griffes pour petit chien", desc: "Les griffes poussent vite. Prenez l'habitude de bonne heure pour que ça reste sans stress.", href: "https://www.amazon.ca", stage: "lifetime" as Stage },
     ],
   },
   {
@@ -35,10 +35,10 @@ const categories = [
     label: "Sommeil & confort",
     count: 4,
     items: [
-      { name: "Cage de transport (taille S)", desc: "Un espace calme et sécurisant. Utilisée correctement, le chien y va de lui-même.", href: "https://www.amazon.ca", stage: "lifetime" as Stage },
-      { name: "Coussin de cage bien rembourré", desc: "Facile à laver. On préfère les housses amovibles en microfibre.", href: "https://www.amazon.ca", stage: "lifetime" as Stage },
-      { name: "Couverture en polaire", desc: "Les chiots ont froid facilement. Une petite couverture douce dans la cage aide beaucoup.", href: "https://www.amazon.ca", stage: "lifetime" as Stage },
-      { name: "Jouet peluche avec battement de coeur", desc: "Simule la présence de la mère les premières nuits. Fait vraiment une différence.", href: "https://www.amazon.ca", stage: "puppy" as Stage },
+      { name: "Cage de transport (taille S)", desc: "Un coin calme et rassurant, bien à lui. Quand on s'en sert comme il faut, le chien finit par y aller de lui-même.", href: "https://www.amazon.ca", stage: "lifetime" as Stage },
+      { name: "Coussin de cage bien rembourré", desc: "Va à la machine. Visez les housses amovibles en microfibre, plus simples à nettoyer.", href: "https://www.amazon.ca", stage: "lifetime" as Stage },
+      { name: "Couverture en polaire", desc: "Les chiots prennent froid facilement. Une petite couverture douce dans la cage fait toute une différence les premières nuits.", href: "https://www.amazon.ca", stage: "lifetime" as Stage },
+      { name: "Toutou avec battement de coeur", desc: "Imite la chaleur et le rythme de la maman. Ça aide vraiment à passer à travers les premières nuits.", href: "https://www.amazon.ca", stage: "puppy" as Stage },
     ],
   },
   {
@@ -46,14 +46,14 @@ const categories = [
     label: "Santé & sécurité",
     count: 8,
     items: [
-      { name: "Harnais pour chiot (pas un collier)", desc: "Le harnais protège la trachée fragile du caniche toy. À utiliser dès le départ.", href: "https://www.amazon.ca", stage: "puppy" as Stage },
-      { name: "Laisse de 1,5 m légère", desc: "Légère, courte et facile à tenir. Idéale pour l'apprentissage de la marche en laisse.", href: "https://www.amazon.ca", stage: "lifetime" as Stage },
-      { name: "Médaillon d'identification gravé", desc: "Simple et efficace. Nom + numéro de téléphone sur le dessus, rien de plus.", href: "https://www.amazon.ca", stage: "lifetime" as Stage },
-      { name: "Barrière de sécurité pour escaliers", desc: "Essentiel tant que la coordination du chiot n'est pas développée.", href: "https://www.amazon.ca", stage: "puppy" as Stage },
-      { name: "Tapis d'entraînement (pee pads)", desc: "Pratique pendant les premières semaines pour limiter les accidents à des zones précises.", href: "https://www.amazon.ca", stage: "puppy" as Stage },
-      { name: "Toilette portative", desc: "Une toilette à gazon ou à plateau pour appartement, balcon et journées de voyage.", href: "https://www.amazon.ca", stage: "lifetime" as Stage },
-      { name: "Bottes d'hiver", desc: "Protègent les petites pattes du sel, de la glace et du sol gelé l'hiver.", href: "https://www.amazon.ca", stage: "lifetime" as Stage },
-      { name: "Manteau d'hiver", desc: "Les caniches toys ont froid vite. Un manteau ajusté et imperméable rend les sorties d'hiver possibles.", href: "https://www.amazon.ca", stage: "lifetime" as Stage },
+      { name: "Harnais pour chiot (pas un collier)", desc: "Le harnais protège la trachée fragile du caniche toy. À mettre dès la première journée.", href: "https://www.amazon.ca", stage: "puppy" as Stage },
+      { name: "Laisse légère de 1,5 m", desc: "Courte, légère, facile à manier. Parfaite pour montrer la marche en laisse dès le début.", href: "https://www.amazon.ca", stage: "lifetime" as Stage },
+      { name: "Médaille d'identité gravée", desc: "Simple et efficace. Le nom d'un côté, votre numéro de téléphone de l'autre.", href: "https://www.amazon.ca", stage: "lifetime" as Stage },
+      { name: "Barrière de sécurité pour escaliers", desc: "Un incontournable tant que le chiot n'a pas la coordination et l'assurance qu'il faut.", href: "https://www.amazon.ca", stage: "puppy" as Stage },
+      { name: "Piqués d'entraînement (pee pads)", desc: "Bien pratiques les premières semaines pour garder les dégâts à des endroits précis.", href: "https://www.amazon.ca", stage: "puppy" as Stage },
+      { name: "Toilette portative", desc: "Une toilette à gazon ou à plateau pour l'appartement, le balcon et les journées de voyage.", href: "https://www.amazon.ca", stage: "lifetime" as Stage },
+      { name: "Bottes d'hiver", desc: "Protègent les petites pattes du calcium, de la glace et du sol gelé pendant la saison froide.", href: "https://www.amazon.ca", stage: "lifetime" as Stage },
+      { name: "Manteau d'hiver", desc: "Les caniches toys prennent froid vite. Un manteau ajusté et imperméable rend les marches d'hiver possibles.", href: "https://www.amazon.ca", stage: "lifetime" as Stage },
     ],
   },
   {
@@ -61,11 +61,11 @@ const categories = [
     label: "Jouets & enrichissement",
     count: 5,
     items: [
-      { name: "Kong classique taille XS", desc: "On y met de la nourriture ou du beurre d'arachide naturel. Des heures d'occupation garanties.", href: "https://www.amazon.ca", stage: "lifetime" as Stage },
-      { name: "Jouet de dentition en caoutchouc", desc: "Soulage les douleurs de dentition et détourne l'attention de vos meubles.", href: "https://www.amazon.ca", stage: "puppy" as Stage },
-      { name: "Puzzle alimentaire niveau 1", desc: "Stimule le cerveau actif du caniche toy. Commencer simple, augmenter la difficulté graduellement.", href: "https://www.amazon.ca", stage: "puppy" as Stage },
-      { name: "Balle de tennis pour petit chien", desc: "La balle standard est trop grosse. Les versions pour petit chien sont bien meilleures.", href: "https://www.amazon.ca", stage: "lifetime" as Stage },
-      { name: "Jouets en corde à mâcher", desc: "Bon pour les dents et idéal pour jouer à tirer avec vous. Remplacer s'ils s'effilochent.", href: "https://www.amazon.ca", stage: "lifetime" as Stage },
+      { name: "Kong classique taille XS", desc: "Remplissez-le de croquettes ou de beurre d'arachide naturel. Des heures à s'occuper, tout en restant calme.", href: "https://www.amazon.ca", stage: "lifetime" as Stage },
+      { name: "Jouet de dentition en caoutchouc", desc: "Soulage les gencives sensibles pendant la dentition et détourne l'attention de vos meubles.", href: "https://www.amazon.ca", stage: "puppy" as Stage },
+      { name: "Jeu de réflexion débutant", desc: "Le caniche a besoin de se faire travailler les méninges. Commencez facile, puis corsez ça petit à petit.", href: "https://www.amazon.ca", stage: "puppy" as Stage },
+      { name: "Balle de tennis pour petit chien", desc: "La balle ordinaire est trop grosse. Les mini versions font bien mieux l'affaire.", href: "https://www.amazon.ca", stage: "lifetime" as Stage },
+      { name: "Jouet en corde à mâchouiller", desc: "Bon pour les dents et parfait pour jouer à tire-pousse avec vous. À remplacer dès que ça commence à s'effilocher.", href: "https://www.amazon.ca", stage: "lifetime" as Stage },
     ],
   },
 ];
@@ -99,7 +99,7 @@ export default function ListeChiotPage() {
         />
 
         <p className="affiliate-note">
-          Certains liens sont affiliés. On touche une petite commission si vous les utilisez — une autre façon de soutenir ce qu&apos;on fait.
+          Certains liens ici sont des liens affiliés. On touche une petite commission si vous passez par eux — une autre façon de soutenir ce qu&apos;on fait.
         </p>
 
         <div className="filter-bar">
@@ -143,8 +143,15 @@ export default function ListeChiotPage() {
                     </div>
                     <p>{item.desc}</p>
                   </div>
-                  <a className="link" href={item.href} target="_blank" rel="noopener">
-                    Voir →
+                  <a
+                    className="link"
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener"
+                    aria-label={`Voir ${item.name}`}
+                  >
+                    <span className="link-full">Voir →</span>
+                    <span className="link-plus" aria-hidden="true">+</span>
                   </a>
                 </li>
               ))}
@@ -157,7 +164,7 @@ export default function ListeChiotPage() {
         id="contact"
         head="Préparation"
         headline={t.ctaHeadline}
-        lede="Une question sur le matériel ou la préparation du chiot ? On y répond."
+        lede="Une question sur le matériel ou la préparation du chiot ? Ça nous fera plaisir d'y répondre."
         primary={{ label: t.apply, href: "/contact" }}
       />
     </SiteShell>

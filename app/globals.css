@@ -280,7 +280,10 @@ span.punct { color: #D14A1F; }
   color: var(--ink-3);
 }
 
-.stream { display: flex; flex-direction: column; }
+/* min-width:0 lets the content column shrink below the intrinsic width of
+   nested fixed-min grids (e.g. .litters-grid) instead of forcing page-wide
+   horizontal overflow on mobile. */
+.stream { display: flex; flex-direction: column; min-width: 0; }
 
 /* Crumbs */
 .crumbs {
@@ -925,6 +928,7 @@ span.punct { color: #D14A1F; }
   padding: 8px 12px;
 }
 .category .item a.link:hover { background: var(--accent); color: var(--cream); }
+.category .item a.link .link-plus { display: none; }
 
 /* ── Pedigree / family tree ───────────────────────────── */
 .pedigree {
@@ -1537,4 +1541,14 @@ footer.site-footer .tag {
   .entry .n { font-size: 40px; }
   .dogs-grid { grid-template-columns: 1fr; }
   .contact-wrap { grid-template-columns: 1fr; gap: 28px; }
+  .litters-grid { grid-template-columns: 1fr; }
+  /* Puppy list: roomier rows; replace the "Voir →" pill with a compact "+". */
+  .category { padding: 24px 18px; }
+  .category .item a.link .link-full { display: none; }
+  .category .item a.link .link-plus {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 32px; height: 32px;
+    font-size: 20px; font-weight: 400; line-height: 1; letter-spacing: 0;
+  }
+  .category .item a.link { padding: 0; }
 }
