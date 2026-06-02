@@ -86,7 +86,7 @@ export default function HomePage() {
         ]}
         credit={
           <>
-            Résultats disponibles sur demande. Français ou anglais.
+            Résultats disponibles sur demande.
           </>
         }
       />

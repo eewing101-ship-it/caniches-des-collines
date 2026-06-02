@@ -86,7 +86,7 @@ export default function HomePageEn() {
         ]}
         credit={
           <>
-            Results available on request. French or English.
+            Results available on request.
           </>
         }
       />
