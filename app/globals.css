@@ -1391,13 +1391,135 @@ footer.site-footer .tag {
   color: var(--cream); opacity: 0.85;
 }
 
+/* ── Mobile nav: bottom tab bar + "Plus" sheet ────────── */
+/* Hidden on desktop; the responsive block below switches them on. */
+.tabbar, .mnav-scrim, .mnav-sheet { display: none; }
+
+.tabbar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+  height: calc(56px + env(safe-area-inset-bottom, 0px));
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: var(--cream-2);
+  border-top: 1px solid var(--ink);
+}
+.tabbar .tab {
+  flex: 1; min-width: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 3px; padding: 6px 2px;
+  color: var(--ink-3);
+  border-right: 1px solid var(--rule-soft);
+  transition: color 0.15s ease;
+}
+.tabbar .tab:last-child { border-right: none; }
+.tabbar .tab.is-active { color: var(--accent); }
+.tabbar .tab-label {
+  font-weight: 600; font-size: 9px;
+  text-transform: uppercase; letter-spacing: 0.08em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;
+}
+
+.mnav-scrim {
+  position: fixed; inset: 0; z-index: 60;
+  background: rgba(20, 18, 12, 0.35);
+  opacity: 0; visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+.mnav-scrim.is-open { opacity: 1; visibility: visible; }
+
+.mnav-sheet {
+  position: fixed; left: 0; right: 0; z-index: 70;
+  bottom: calc(56px + env(safe-area-inset-bottom, 0px));
+  max-height: 72vh;
+  flex-direction: column;
+  background: var(--cream-2);
+  border-top: 2px solid var(--ink);
+  box-shadow: 0 -10px 30px rgba(31, 26, 20, 0.18);
+  transform: translateY(110%);
+  transition: transform 0.25s ease;
+}
+.mnav-sheet.is-open { transform: translateY(0); }
+.mnav-sheet-head {
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--rule-soft);
+}
+.mnav-sheet-head .t {
+  font-weight: 700; font-size: 10px;
+  text-transform: uppercase; letter-spacing: 0.18em;
+  color: var(--ink-3);
+}
+.mnav-close { font-size: 22px; line-height: 1; color: var(--ink-3); padding: 0 4px; }
+.mnav-close:hover { color: var(--ink); }
+.mnav-sheet-body { overflow-y: auto; -webkit-overflow-scrolling: touch; }
+
+.mnav-group { border-bottom: 1px solid var(--rule-soft); }
+.mnav-group-head {
+  width: 100%;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 12px 16px; text-align: left;
+}
+.mnav-group-head .title {
+  flex: 1; font-weight: 700; font-size: 11px;
+  text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink);
+}
+.mnav-group-head .count {
+  font-weight: 500; font-size: 10px;
+  text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-3);
+}
+.mnav-sheet ul { list-style: none; border-top: 1px solid var(--rule-soft); }
+.mnav-sheet li a {
+  display: block; padding: 11px 16px; color: var(--ink);
+}
+.mnav-sheet li.current a { background: var(--accent); color: var(--cream); }
+.mnav-sheet li a .line {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+}
+.mnav-sheet li a .label { font-weight: 500; font-size: 14px; flex: 1; min-width: 0; }
+.mnav-sheet li a .sub-line { margin-top: 2px; }
+.mnav-sheet li a .sub { font-size: 12px; color: var(--ink-3); flex: 1; min-width: 0; }
+.mnav-sheet li.current a .sub { color: rgba(244, 236, 216, 0.85); }
+.mnav-sheet li a .status {
+  font-weight: 600; font-size: 8.5px;
+  text-transform: uppercase; letter-spacing: 0.18em;
+  padding: 2px 6px; border: 1px solid var(--rule-soft);
+  color: var(--ink-3); background: transparent; flex-shrink: 0; line-height: 1.3;
+}
+.mnav-sheet li a .status.status-upcoming { background: var(--rose); color: var(--ink); border-color: var(--ink); }
+.mnav-sheet li a .status.status-live { background: var(--teal); color: var(--cream); border-color: var(--ink); }
+.mnav-sheet li a .status.status-archived { background: transparent; color: var(--ink-3); border-color: var(--rule-soft); }
+
+.mnav-lang {
+  display: flex; align-items: center; gap: 10px;
+  padding: 16px; border-top: 1px solid var(--ink); background: var(--cream);
+  font-weight: 700; font-size: 12px;
+  text-transform: uppercase; letter-spacing: 0.14em; color: var(--ink);
+}
+.mnav-flag { width: 22px; height: 14px; border: 1px solid var(--ink); flex-shrink: 0; }
+/* English — St-George cross, palette-swapped (cream field, accent cross) */
+.mnav-flag.flag-en {
+  background:
+    linear-gradient(var(--accent), var(--accent)) center / 100% 32% no-repeat,
+    linear-gradient(var(--accent), var(--accent)) center / 32% 100% no-repeat,
+    var(--cream);
+}
+/* French — tricolor bars, palette-swapped (teal / cream / accent) */
+.mnav-flag.flag-fr {
+  background: linear-gradient(90deg, var(--teal) 0 33.33%, var(--cream) 33.33% 66.66%, var(--accent) 66.66% 100%);
+}
+
 /* ── Responsive ───────────────────────────────────────── */
 @media (max-width: 920px) {
   .layout { grid-template-columns: 1fr; }
-  .index {
-    position: static; height: auto; max-height: none; overflow: visible;
-    border-right: none; border-bottom: 1px solid var(--rule-soft);
-  }
+  /* Desktop sidebar is replaced by the bottom tab bar on mobile. */
+  .index { display: none; }
+  .tabbar { display: flex; }
+  .mnav-scrim { display: block; }
+  .mnav-sheet { display: flex; }
+  /* Keep fixed tab bar from covering page content + footer. */
+  .stream { padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px)); }
+  /* Language now lives in the Plus sheet. */
+  .crumbs .crumb-lang { display: none; }
   .programme { padding: 48px 18px 64px; }
   .programme .frame { padding: 36px 22px; }
   .card { grid-template-columns: 1fr; }

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { FolderIndex } from "./FolderIndex";
+import { MobileNav } from "./MobileNav";
 import { SiteFooter } from "./SiteFooter";
 
 type Lang = "fr" | "en";
@@ -18,6 +19,7 @@ export function SiteShell({
   return (
     <div className="layout" data-lang={lang}>
       <FolderIndex lang={lang} />
+      <MobileNav lang={lang} />
       <main className="stream">
         {crumbs && (
           <div className="crumbs">

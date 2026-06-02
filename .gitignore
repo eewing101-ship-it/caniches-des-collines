@@ -44,3 +44,6 @@ next-env.d.ts
 # local-only workspaces (source photos & HTML mockups)
 /Photos/
 /mockups/
+
+# brainstorming scratch (visual companion mockups)
+/.superpowers/

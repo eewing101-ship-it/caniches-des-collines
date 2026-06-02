@@ -3,24 +3,14 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
-
-type Lang = "fr" | "en";
-type Status = "live" | "upcoming" | "archived" | "current" | "pending";
-
-type Item = {
-  label: string;
-  href: string;
-  ref?: string;
-  status?: Status;
-  sub?: string;
-  searchTerms?: string[];
-};
-
-type Group = {
-  title: string;
-  open?: boolean;
-  items: Item[];
-};
+import {
+  GROUPS,
+  TEXT,
+  groupMeta,
+  statusLabel,
+  type Item,
+  type Lang,
+} from "./nav-data";
 
 // Full searchable text content per page, keyed by href without anchor.
 // Strings are pre-lowercased so the filter only needs to lowercase the query.
@@ -42,7 +32,7 @@ const CONTENT_INDEX: Record<string, string> = {
   // EN — litters
   "/en/litters": "litters september 2027 november 2025 april 2025 upcoming past litter puppies our first litter of 2026",
   // EN — puppy list
-  "/en/puppy-list": "preparation get ready before the chaos starts the stuff you actually need a few things worth having before your puppy comes home some of these are affiliate links small commission feeding small breed puppy kibble sized for tiny jaws labelled for puppies not all life stages non-slip double bowl set stable base water food silicone feeding mat protects floors filtered pet water fountain encourages steady hydration grooming soft slicker brush essential curly coat without breakage wide and fine-tooth comb knots close to the skin rounded-tip scissors quick trim around eyes and paws between grooming gentle unscented dog shampoo mild formula sensitive skin small dog nail clippers nails grow fast sleep comfort small dog crate size s calm secure space well-padded crate liner machine washable removable microfibre fleece blanket puppies get cold heartbeat comfort toy mimics warmth rhythm of the mother first nights health safety puppy harness not a collar protects delicate trachea lightweight 1.5m leash short light easy to handle teaching leash walking engraved id tag name phone number stair safety gate coordination and confidence training pads first few weeks accidents toys enrichment classic kong size xs stuff with kibble natural peanut butter rubber teething toy soothes sore gums beginner puzzle feeder poodle brain needs work small dog tennis ball mini versions rope chew toy tug sessions",
+  "/en/puppy-list": "preparation get ready before the chaos begins the stuff you actually need a few things worth having before your puppy comes home some of these are affiliate links small commission feeding small breed puppy kibble sized for tiny jaws labelled for puppies not all life stages non-slip double bowl set stable base water food silicone feeding mat protects floors filtered pet water fountain encourages steady hydration grooming soft slicker brush essential curly coat without breakage wide and fine-tooth comb knots close to the skin rounded-tip scissors quick trim around eyes and paws between grooming gentle unscented dog shampoo mild formula sensitive skin small dog nail clippers nails grow fast sleep comfort small dog crate size s calm secure space well-padded crate liner machine washable removable microfibre fleece blanket puppies get cold heartbeat comfort toy mimics warmth rhythm of the mother first nights health safety puppy harness not a collar protects delicate trachea lightweight 1.5m leash short light easy to handle teaching leash walking engraved id tag name phone number stair safety gate coordination and confidence training pads first few weeks accidents toys enrichment classic kong size xs stuff with kibble natural peanut butter rubber teething toy soothes sore gums beginner puzzle feeder poodle brain needs work small dog tennis ball mini versions rope chew toy tug sessions",
   // EN — contact
   "/en/contact": "contact say hi we promise we're as friendly as our dogs next litter september 2027 reply time 48 hours where we are outaouais qc language french english required first name email phone message nice to have city home house with a yard without yard condo or apartment other animals lifestyle quiet moderate active very active when september 2027 litter flexible later in the year send the note your puppy leaves here spoiled non-negotiable looking forward talk soon",
 
@@ -67,172 +57,6 @@ const CONTENT_INDEX: Record<string, string> = {
   // FR — contact
   "/contact": "contact dites allô promis on est aussi sympathiques que nos chiens prochaine portée septembre 2027 délai de réponse 48 heures où on est outaouais qc langue français anglais obligatoire prénom courriel téléphone message bon à savoir ville logement maison cour condo appartement autres animaux rythme de vie tranquille modéré actif très actif quand portée septembre 2027 flexible plus tard envoyer le message votre chiot part d'ici choyé non négociable promesse à bientôt",
 };
-
-const GROUPS: Record<Lang, Group[]> = {
-  fr: [
-    {
-      title: "L'élevage",
-      open: true,
-      items: [
-        { label: "Qui sommes-nous", href: "/qui-sommes-nous", searchTerms: ["emma", "histoire", "outaouais", "montréal", "tech", "famille", "élevage", "caniches des collines"] },
-        { label: "Notre approche", href: "/a-propos", searchTerms: ["santé", "ofa", "caer", "ckc", "adn", "cardiaque", "tempérament", "caractère", "socialisation", "maison", "philosophie", "principes"] },
-        { label: "Nos engagements", href: "/garantie", searchTerms: ["garantie", "santé", "vétérinaire", "stérilisation", "vaccin", "dépôt", "compagnon", "contrat", "promesse"] },
-      ],
-    },
-    {
-      title: "Nos chiens",
-      open: true,
-      items: [
-        { label: "Nos filles", href: "/nos-chiens#filles", status: "live", sub: "Ici, à la maison", searchTerms: ["femelle", "reproductrice", "chienne", "dam", "abricot", "caniche"] },
-        { label: "Les Gas", href: "/les-gas", status: "live", sub: "Choisis avec soin", searchTerms: ["étalon", "mâle", "stud", "partenaire", "hors site", "externe"] },
-        { label: "Lignée", href: "/lignee", searchTerms: ["pedigree", "famille", "parents", "grands-parents", "arrière-grands-parents", "génération", "ancêtres"] },
-      ],
-    },
-    {
-      title: "Portées",
-      open: true,
-      items: [
-        { label: "Septembre 2027", href: "/portees#2027-09", status: "upcoming", searchTerms: ["portée", "à venir", "chiots", "automne"] },
-        { label: "Novembre 2025", href: "/portees#2025-11", status: "archived", searchTerms: ["portée", "passée", "chiots"] },
-        { label: "Avril 2025", href: "/portees#2025-04", status: "archived", searchTerms: ["portée", "passée", "chiots", "printemps"] },
-      ],
-    },
-    {
-      title: "Préparation",
-      open: true,
-      items: [
-        { label: "Liste de chiots", href: "/liste-chiot", searchTerms: ["essentiels", "préparation", "matériel", "accessoires"] },
-        { label: "Alimentation", href: "/liste-chiot#alimentation", searchTerms: ["nourriture", "croquettes", "bol", "eau", "fontaine"] },
-        { label: "Toilettage", href: "/liste-chiot#toilettage", searchTerms: ["brosse", "peigne", "ciseaux", "shampoing", "griffes"] },
-        { label: "Sommeil & confort", href: "/liste-chiot#sommeil", searchTerms: ["cage", "couverture", "lit", "doudou", "caisse"] },
-        { label: "Santé & sécurité", href: "/liste-chiot#sante", searchTerms: ["harnais", "laisse", "médaille", "barrière", "tapis"] },
-        { label: "Jouets & enrichissement", href: "/liste-chiot#jouets", searchTerms: ["kong", "jouet", "balle", "enrichissement", "corde"] },
-      ],
-    },
-    {
-      title: "Contact",
-      items: [
-        { label: "Nous écrire", href: "/contact", searchTerms: ["allô", "courriel", "téléphone", "message", "question", "formulaire"] },
-      ],
-    },
-  ],
-  en: [
-    {
-      title: "The breeder",
-      open: true,
-      items: [
-        { label: "About us", href: "/en/about-us", searchTerms: ["emma", "story", "outaouais", "montreal", "tech", "family", "breeder", "caniches des collines"] },
-        { label: "Our approach", href: "/en/about", searchTerms: ["health", "ofa", "caer", "ckc", "dna", "cardiac", "temperament", "character", "socialisation", "home-raised", "philosophy", "principles", "pillars"] },
-        { label: "Our promises", href: "/en/guarantee", searchTerms: ["guarantee", "health", "vet", "spay", "neuter", "vaccine", "deposit", "companion", "contract", "promise", "shelter"] },
-      ],
-    },
-    {
-      title: "Our dogs",
-      open: true,
-      items: [
-        { label: "Our Girls", href: "/en/our-dogs#girls", status: "live", sub: "Here on site", searchTerms: ["dam", "female", "girl", "apricot", "poodle"] },
-        { label: "The Studs", href: "/en/the-studs", status: "live", sub: "Carefully selected", searchTerms: ["sire", "male", "boys", "stud", "partner", "off-site", "external"] },
-        { label: "Lineage", href: "/en/lineage", searchTerms: ["pedigree", "family", "parents", "grandparents", "great-grandparents", "generation", "ancestors"] },
-      ],
-    },
-    {
-      title: "Litters",
-      open: true,
-      items: [
-        { label: "September 2027", href: "/en/litters#2027-09", status: "upcoming", searchTerms: ["litter", "upcoming", "puppies", "fall", "autumn"] },
-        { label: "November 2025", href: "/en/litters#2025-11", status: "archived", searchTerms: ["litter", "past", "puppies"] },
-        { label: "April 2025", href: "/en/litters#2025-04", status: "archived", searchTerms: ["litter", "past", "puppies", "spring"] },
-      ],
-    },
-    {
-      title: "Preparation",
-      open: true,
-      items: [
-        { label: "Puppy list", href: "/en/puppy-list", searchTerms: ["essentials", "preparation", "gear", "supplies"] },
-        { label: "Feeding", href: "/en/puppy-list#feeding", searchTerms: ["food", "kibble", "bowl", "water", "fountain"] },
-        { label: "Grooming", href: "/en/puppy-list#grooming", searchTerms: ["brush", "comb", "scissors", "shampoo", "nails"] },
-        { label: "Sleep & comfort", href: "/en/puppy-list#sleep", searchTerms: ["crate", "blanket", "bed", "heartbeat", "fleece"] },
-        { label: "Health & safety", href: "/en/puppy-list#health", searchTerms: ["harness", "leash", "tag", "gate", "training pads"] },
-        { label: "Toys & enrichment", href: "/en/puppy-list#toys", searchTerms: ["kong", "toy", "ball", "puzzle", "rope", "enrichment"] },
-      ],
-    },
-    {
-      title: "Contact",
-      items: [
-        { label: "Write to us", href: "/en/contact", searchTerms: ["hi", "hello", "email", "phone", "message", "question", "form"] },
-      ],
-    },
-  ],
-};
-
-const TEXT: Record<
-  Lang,
-  {
-    index: string;
-    entries: (n: number) => string;
-    sections: (n: number) => string;
-    filter: string;
-    none: string;
-    present: string;
-    keyhint: string;
-    footnote: string;
-    footnoteCta: { label: string; href: string };
-    statusLive: string;
-    statusUpcoming: string;
-    statusArchived: string;
-  }
-> = {
-  fr: {
-    index: "Index",
-    entries: (n) => (n === 1 ? "1 page" : `${n} pages`),
-    sections: (n) => (n === 1 ? "1 section" : `${n} sections`),
-    filter: "Chercher",
-    none: "Rien à montrer",
-    present: "Vous êtes ici",
-    keyhint: "Flèches pour naviguer, entrée pour ouvrir",
-    footnote: "",
-    footnoteCta: { label: "Nous écrire", href: "/contact" },
-    statusLive: "En activité",
-    statusUpcoming: "À venir",
-    statusArchived: "Passée",
-  },
-  en: {
-    index: "Index",
-    entries: (n) => (n === 1 ? "1 page" : `${n} pages`),
-    sections: (n) => (n === 1 ? "1 section" : `${n} sections`),
-    filter: "Search",
-    none: "Nothing to show",
-    present: "You are here",
-    keyhint: "Arrows to browse, return to open",
-    footnote: "",
-    footnoteCta: { label: "Write to us", href: "/en/contact" },
-    statusLive: "Active",
-    statusUpcoming: "Upcoming",
-    statusArchived: "Past",
-  },
-};
-
-function statusLabel(t: (typeof TEXT)[Lang], s: Status | undefined): string | null {
-  if (!s) return null;
-  if (s === "live") return t.statusLive;
-  if (s === "upcoming") return t.statusUpcoming;
-  if (s === "archived") return t.statusArchived;
-  return null;
-}
-
-function groupMeta(group: Group, t: (typeof TEXT)[Lang]): string {
-  const upcoming = group.items.filter((i) => i.status === "upcoming").length;
-  if (upcoming > 0) return `${upcoming} ${t.statusUpcoming.toLowerCase()}`;
-  const live = group.items.filter((i) => i.status === "live").length;
-  if (live > 0) return `${live} ${t.statusLive.toLowerCase()}`;
-  const pageItems = group.items.filter((i) => !i.href.includes("#"));
-  const anchorItems = group.items.filter((i) => i.href.includes("#"));
-  if (anchorItems.length > 0 && pageItems.length <= 1) {
-    return t.sections(anchorItems.length);
-  }
-  const uniquePages = new Set(group.items.map((i) => i.href.split("#")[0])).size;
-  return t.entries(uniquePages);
-}
 
 export function FolderIndex({ lang }: { lang: Lang }) {
   const pathname = usePathname();
@@ -292,8 +116,6 @@ export function FolderIndex({ lang }: { lang: Lang }) {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
-
-  const totalEntries = groups.reduce((acc, g) => acc + g.items.length, 0);
 
   return (
     <aside className="index">

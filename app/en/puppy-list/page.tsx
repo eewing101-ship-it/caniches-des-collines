@@ -94,7 +94,7 @@ export default function PuppyListPageEn() {
       <section className="page-section">
         <PageHead
           kicker="Preparation"
-          title={<>Get ready before the <span className="em">chaos</span> starts<span className="punct">.</span></>}
+          title={<>Get ready before the <span className="em">chaos</span> begins<span className="punct">.</span></>}
           sub="The stuff you actually need"
         />
 
