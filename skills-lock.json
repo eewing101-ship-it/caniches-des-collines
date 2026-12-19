@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skills": {
+    "brand-voice": {
+      "source": "affaan-m/ECC",
+      "sourceType": "github",
+      "skillPath": "skills/brand-voice/SKILL.md",
+      "computedHash": "a966bbb848ca73f1f4213c1ac68bef177e5c7e768150f0ce1152ff728e59c929"
+    }
+  }
+}
